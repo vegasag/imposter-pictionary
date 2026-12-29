@@ -29,7 +29,10 @@ test('1000 unique Norwegian prompts, without answers in their hints', () => {
     counts.set(hint, (counts.get(hint) ?? 0) + 1)
   }
   assert.ok(Math.min(...counts.values()) >= 6)
-  assert.ok(deck.some(({ word, hint }) => word === 'snømann' && hint === 'Vinter'))
+  const examples = { snømann: 'Vinter', neshorn: 'Afrika', barnevogn: 'Baby', motorsag: 'Verktøy' }
+  for (const [word, hint] of Object.entries(examples)) {
+    assert.equal(deck.find((card) => card.word === word)?.hint, hint)
+  }
 })
 
 test('no repeats across 1000 rounds, then a fresh deck', (t) => {
