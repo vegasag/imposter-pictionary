@@ -14,13 +14,12 @@
     "skiskytter",
     "kunstløper",
     "skihopper",
-    "snøballkrig",
-    "isfisker"
+    "isfisker",
+    "snømåking"
   ],
   "Sommer": [
     "solsikke",
     "hengekøye",
-    "grill",
     "vannpistol",
     "vannsklie",
     "piknikkurv",
@@ -29,10 +28,10 @@
     "solstol",
     "kitesurfer",
     "vannski",
-    "badevakt",
     "iskiosk",
     "surfer",
-    "ananas"
+    "ananas",
+    "strandvolleyball"
   ],
   "Reise": [
     "verdenskart",
@@ -43,7 +42,7 @@
     "frihetsgudinnen",
     "det skjeve tårnet",
     "dobbeltdekkerbuss",
-    "stavkirke"
+    "bagasjebånd"
   ],
   "På tur": [
     "ryggsekk",
@@ -60,7 +59,7 @@
     "utedo",
     "campingplass",
     "kanotur",
-    "pølsegrilling",
+    "grilling",
     "bjørneangrep",
     "bærplukker"
   ],
@@ -92,17 +91,11 @@
     "eventyrdrage",
     "katapult",
     "pil og bue",
-    "trone",
-    "ridderhjelm",
-    "sverdet i steinen",
-    "ridderturnering",
-    "drage mot ridder"
+    "trone"
   ],
   "Lenge siden": [
     "t-rex",
-    "flygeøgle",
     "mammut",
-    "sabeltanntiger",
     "hulemann",
     "vikinghjelm",
     "vikingskip",
@@ -112,7 +105,8 @@
     "samurai",
     "farao",
     "mammutjakt",
-    "hulemaleri"
+    "hulemaleri",
+    "dinosauregg"
   ],
   "Skummelt": [
     "heksegryte",
@@ -188,7 +182,8 @@
     "kontorstol",
     "tannlege",
     "fotograf",
-    "værmelder"
+    "værmelder",
+    "husmaler"
   ],
   "Ved vannet": [
     "fyrtårn",
@@ -352,7 +347,8 @@
     "fuglebur",
     "hundehus",
     "hundetur",
-    "katt i tre"
+    "katt i tre",
+    "hund i badekar"
   ],
   "Leker": [
     "bamse",
@@ -426,7 +422,8 @@
     "dusj",
     "hårføner",
     "vaskemaskin",
-    "rørlegger"
+    "rørlegger",
+    "tannpuss"
   ],
   "Hjemme": [
     "bordvifte",
@@ -480,7 +477,8 @@
     "hoppeslott",
     "bryllupsbil",
     "karaoke",
-    "musikkorps"
+    "musikkorps",
+    "ansiktsmaling"
   ],
   "Hos legen": [
     "sprøyte",
@@ -630,7 +628,8 @@
     "tautrekking",
     "sekkeløp",
     "gjemsel",
-    "vannballongkrig"
+    "vannballongkrig",
+    "klatrepark"
   ],
   "Sport": [
     "fotballmål",
@@ -657,7 +656,8 @@
     "straffespark",
     "fotballdommer",
     "hesteveddeløp",
-    "snowboarder"
+    "snowboarder",
+    "fotballsupporter"
   ],
   "Trening": [
     "tredemølle",

@@ -53,7 +53,8 @@ test('keep the reviewed prompts and exclude their easily confused alternatives',
     'siv', 'grind', 'klovnefisk', 'skipsratt', 'knipetang', 'bavian', 'trestamme', 'trestabbe', 'fjøs',
     'lundefugl', 'papirdrage', 'kolibri', 'falk', 'humle', 'firfisle', 'prestekrage', 'krokus', 'kattekurv',
     'asparges', 'lønneblad', 'stjernekaster', 'narhval',
-    'potet',
+    'potet', 'snøballkrig', 'badevakt', 'stavkirke', 'pølsegrilling', 'ridderhjelm', 'ridderturnering',
+    'sverdet i steinen', 'drage mot ridder', 'flygeøgle', 'sabeltanntiger',
   ]
   const rejected = {
     'too simple to share between several players': ['hus', 'sol', 'eple', 'terning', 'lyspære', 'gave', 'sokk'],
@@ -61,7 +62,7 @@ test('keep the reviewed prompts and exclude their easily confused alternatives',
     'more than one meaning': ['tre', 'slange', 'fløyte', 'stjerneskudd', 'solhatt', 'bonde', 'appelsinbåt'],
     'only part of a subject': ['flyvinge', 'krabbeklo', 'hvalhale', 'kuhorn', 'grisetryne', 'låvedør', 'trekrone'],
     'no clear shape': ['dal', 'åker', 'innsjø', 'tursti', 'gågate', 'dyne', 'papirark', 'monster', 'brettspill'],
-    'looks like another prompt': ['veps', 'hare', 'halvmåne', 'jetfly', 'badebasseng', 'skolesekk', 'marsipangris'],
+    'looks like another prompt': ['veps', 'hare', 'halvmåne', 'jetfly', 'badebasseng', 'skolesekk', 'marsipangris', 'grill'],
   }
   for (const removed of [...excluded, ...Object.values(rejected).flat()]) {
     assert.ok(!words.has(removed), removed)
