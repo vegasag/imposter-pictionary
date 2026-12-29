@@ -18,7 +18,9 @@ import {
   Target,
   ContactRound,
   Fingerprint,
+  Download,
 } from 'lucide-react'
+import { InstallGuide } from './InstallGuide'
 import { advance, firstPlayer, maxPlayers, minPlayers, secret, startRound } from './game'
 import type { Round, Stage } from './game'
 
@@ -50,7 +52,7 @@ const instructions = [
   ],
 ] as const
 
-function Home({ play, rules }: { play: () => void; rules: () => void }) {
+function Home({ play, rules, install }: { play: () => void; rules: () => void; install: () => void }) {
   return (
     <main className="home">
       <div className="brand">
@@ -67,6 +69,10 @@ function Home({ play, rules }: { play: () => void; rules: () => void }) {
         <button className="secondary" onClick={rules}>
           <BookOpen />
           Slik spiller dere
+        </button>
+        <button className="install-link" onClick={install}>
+          <Download />
+          Få spillet som app
         </button>
       </div>
     </main>
@@ -347,7 +353,7 @@ function ExitDialog({ onQuit }: { onQuit: () => void }) {
 }
 
 export function App() {
-  const [page, setPage] = useState<'home' | 'setup' | 'rules'>('home')
+  const [page, setPage] = useState<'home' | 'setup' | 'rules' | 'install'>('home')
   const [count, setCount] = useState(5)
   const [round, setRound] = useState<Round | null>(null)
   const [stage, setStage] = useState<Stage>(firstPlayer)
@@ -372,13 +378,22 @@ export function App() {
         <Game round={round} stage={stage} next={next} replay={start} home={home} />
       </>
     )
-  if (page === 'home') return <Home play={() => setPage('setup')} rules={() => setPage('rules')} />
+  if (page === 'home')
+    return (
+      <Home
+        play={() => setPage('setup')}
+        rules={() => setPage('rules')}
+        install={() => setPage('install')}
+      />
+    )
   return (
     <>
       <button className="nav" aria-label="Tilbake" onClick={home}>
         <ArrowLeft />
       </button>
-      {page === 'setup' ? (
+      {page === 'install' ? (
+        <InstallGuide />
+      ) : page === 'setup' ? (
         <Setup count={count} setCount={setCount} start={start} />
       ) : (
         <div className="rule-page">
