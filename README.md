@@ -2,7 +2,7 @@
 
 # Imposter Pictionary
 
-**[Spill på mobilen](https://imposter-pictionary.fly.dev/)** · 3–15 spillere · én mobil, ett ark og en blyant
+**[Spill på mobilen](https://imposter-pictionary.fly.dev/)** · 3–8 spillere · én mobil, ett ark og en blyant
 
 Alle kjenner motivet, unntatt én. Klarer dere å finne imposteren uten å røpe hva dere tegner?
 
@@ -58,6 +58,6 @@ Hintet skal gi imposteren noe å tegne uten å røpe ordet.
 
 ## Publisering
 
-Fra en Fly CLI som er logget inn på eierkontoen, kjør `fly deploy --ha=false`. [Fly-konfigurasjonen](fly.toml) bruker én liten maskin i Stockholm med automatisk stopp og oppstart. Fly.io kan ta betalt for ressursbruk.
+Hver push til `main` [publiseres automatisk](.github/workflows/deploy.yml). Testene kjøres i Docker-bygget, så en feil stopper publiseringen. GitHub bruker hemmeligheten `FLY_API_TOKEN`, en nøkkel som bare gjelder denne appen. For å publisere manuelt, kjør `fly deploy --ha=false` med en Fly CLI som er logget inn på eierkontoen. [Fly-konfigurasjonen](fly.toml) bruker én liten maskin i Stockholm med automatisk stopp og oppstart. Fly.io kan ta betalt for ressursbruk.
 
 Skrifter og ikoner leveres lokalt. Se [lisensene for tredjepartsressurser](public/licenses.txt).
