@@ -1,0 +1,49 @@
+<p align="center"><img src="public/mascot.svg" width="226" alt=""></p>
+
+# Imposter Pictionary
+
+**[Spill på mobilen](https://imposter-pictionary.fly.dev/)** · 3–15 spillere · én mobil, ett ark og en blyant
+
+Alle kjenner motivet, unntatt én. Klarer dere å finne imposteren uten å røpe hva dere tegner?
+
+## Slik spiller dere
+
+1. Trykk **Spill**, velg antall spillere og trykk **Start**.
+2. Send mobilen rundt. Husk nummeret ditt og trykk på kortet når ingen andre ser. Du har fem sekunder. Imposteren får bare et hint.
+3. Spiller 1 begynner. Tegn én strek hver på samme ark. Etter to runder peker alle samtidig på den de tror er imposter.
+4. Trykk **Avslør imposter**. Hvis gruppen pekte feil, vinner imposteren. Ellers får imposteren gjette ordet én gang.
+5. Trykk **Avslør løsning**. Gjetter imposteren riktig, vinner imposteren. Ellers vinner resten av gruppen.
+
+## På mobilen
+
+Åpne spillet på nett første gang. Når nettleseren har lagret spillet, kan dere spille uten dekning. Dere kan også legge spillet på hjemskjermen.
+
+Kortet skjules når du bytter app. En ny innlasting starter på forsiden. Listen over brukte ord lagres lokalt i nettleseren. Spillere og roller lagres ikke. Ingen konto, analyse eller sporing.
+
+## Lokal utvikling
+
+Bruk Node.js 22.18 eller nyere i 22-serien og npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Produksjonsbygget lager en versjonert tjenestearbeider for frakoblet bruk. Test det på [localhost:8080](http://localhost:8080) med Hono.
+
+```sh
+npm test
+npm run build
+npm start
+```
+
+- React, TypeScript og Vite brukes i klienten. Hono serverer filene og svarer på `/health`.
+- [Ordlisten](src/words.json) inneholder 1 000 motiver gruppert etter 75 hint. Testene sjekker blant annet duplikater, overlapp mellom ord og hint, rollefordeling og at hele ordlisten brukes før den starter på nytt.
+- [Spillreglene i koden](src/game.ts) styrer kortrekkefølgen og tidsgrensen.
+- Ingen database eller eksterne ressurser trengs for å spille.
+
+## Publisering
+
+Fra en Fly CLI som er logget inn på eierkontoen, kjør `fly deploy --ha=false`. [Fly-konfigurasjonen](fly.toml) bruker én liten maskin i Stockholm med automatisk stopp og oppstart. Fly.io kan ta betalt for ressursbruk.
+
+Skrifter og ikoner leveres lokalt. Se [lisensene for tredjepartsressurser](public/licenses.txt).
