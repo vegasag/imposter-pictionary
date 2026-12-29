@@ -38,13 +38,13 @@ test('1000 unique Norwegian prompts, without answers in their hints', () => {
 test('keep the reviewed prompts and exclude their easily confused alternatives', () => {
   const words = new Set(deck.map(({ word }) => word))
   const excluded = [
-    'siv', 'grind', 'klovnefisk', 'skipsratt', 'knipetang', 'bavian', 'trestamme', 'trestabbe',
+    'siv', 'grind', 'klovnefisk', 'skipsratt', 'knipetang', 'bavian', 'trestamme', 'trestabbe', 'fjøs',
     'lundefugl', 'papirdrage', 'kolibri', 'falk', 'humle', 'firfisle', 'prestekrage', 'krokus', 'kattekurv',
   ]
   for (const removed of excluded) {
     assert.ok(!words.has(removed), removed)
   }
-  for (const kept of ['ape', 'stubbe', 'kongekrone', 'husmus', 'eventyrdrage', 'pil og bue']) {
+  for (const kept of ['ape', 'stubbe', 'låve', 'kongekrone', 'husmus', 'eventyrdrage', 'pil og bue']) {
     assert.ok(words.has(kept), kept)
   }
 })
