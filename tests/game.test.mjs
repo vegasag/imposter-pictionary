@@ -89,7 +89,7 @@ test('persistent history survives a new app load, invalid data is replaced', (t)
 
 test('for each group size, only the chosen player receives a hint', (t) => {
   storage(t)
-  for (let players = 3; players <= 15; players++) {
+  for (let players = 3; players <= 8; players++) {
     for (let i = 0; i < players; i++) {
       const round = startRound(players, () => (i + 0.5) / players)
       assert.equal(round.imposter, i + 1)
@@ -101,26 +101,26 @@ test('for each group size, only the chosen player receives a hint', (t) => {
       }
     }
   }
-  for (const players of [2, 16, 4.5, NaN]) assert.throws(() => startRound(players), RangeError)
+  for (const players of [2, 9, 4.5, NaN]) assert.throws(() => startRound(players), RangeError)
   assert.equal(startRound(5, () => 0.55).imposter, startRound(5, () => 0.55).imposter)
 })
 
 test('each player gets five seconds, followed by a new tap and two distinct reveals', () => {
   let now = 200
   let stage = firstStage(now)
-  for (let player = 1; player <= 15; player++) {
+  for (let player = 1; player <= 8; player++) {
     assert.deepEqual(stage, { screen: 'deal', player, until: now + tapDelay })
     now += tapDelay
-    stage = advance(stage, 15, now)
+    stage = advance(stage, 8, now)
     assert.deepEqual(stage, { screen: 'show', player, until: now + 5000 })
-    assert.equal(advance(stage, 15, now + 4999), stage)
+    assert.equal(advance(stage, 8, now + 4999), stage)
     now += 5000
-    stage = advance(stage, 15, now)
+    stage = advance(stage, 8, now)
   }
   for (const screen of ['draw', 'imposter', 'solution', 'solution']) {
     assert.equal(stage.screen, screen)
     now += tapDelay
-    stage = advance(stage, 15, now)
+    stage = advance(stage, 8, now)
   }
 })
 
@@ -162,12 +162,12 @@ test('a round in progress survives a reload, but never while cards are being dea
 
 test('remembers the group size and ignores invalid values', (t) => {
   storage(t)
-  assert.equal(loadPlayers(), 5)
+  assert.equal(loadPlayers(), 4)
   savePlayers(8)
   assert.equal(loadPlayers(), 8)
-  for (const invalid of [2, 16, 4.5, 'x', null]) {
+  for (const invalid of [2, 9, 4.5, 'x', null]) {
     savePlayers(invalid)
-    assert.equal(loadPlayers(), 5)
+    assert.equal(loadPlayers(), 4)
   }
 })
 

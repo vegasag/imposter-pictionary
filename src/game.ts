@@ -4,7 +4,8 @@ export const deck = Object.entries(groups).flatMap(([hint, words]) =>
   words.map((word) => ({ word, hint })),
 )
 export const minPlayers = 3
-export const maxPlayers = 15
+export const maxPlayers = 8
+const defaultPlayers = 4
 export const revealTime = 5000
 export const tapDelay = 800
 export const historyKey = 'imposter-pictionary.used'
@@ -63,7 +64,7 @@ const validPlayers = (players: unknown): players is number =>
 
 export function loadPlayers() {
   const players = read(playersKey)
-  return validPlayers(players) ? players : 5
+  return validPlayers(players) ? players : defaultPlayers
 }
 
 export const savePlayers = (players: number) => write(playersKey, players)
@@ -91,7 +92,7 @@ function readHistory(): string[] {
 
 export function startRound(players: number, random = Math.random): Round {
   if (!validPlayers(players)) {
-    throw new RangeError('Velg mellom 3 og 15 spillere')
+    throw new RangeError(`Velg mellom ${minPlayers} og ${maxPlayers} spillere`)
   }
 
   const used = new Set(readHistory())

@@ -129,7 +129,9 @@ function Setup({
     <main className="setup">
       <img className="setup-art" src="/mascot.svg" alt="" />
       <h1>Hvor mange spiller?</h1>
-      <p>Velg mellom 3 og 15 spillere</p>
+      <p>
+        Velg mellom {minPlayers} og {maxPlayers} spillere
+      </p>
       <div className="counter">
         <button
           className="square"
