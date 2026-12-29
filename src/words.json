@@ -48,7 +48,8 @@
     "campingstol",
     "piknikkurv",
     "kjølebag",
-    "boblebad"
+    "boblebad",
+    "badedrakt"
   ],
   "Strand": [
     "sandslott",
@@ -244,7 +245,6 @@
     "haifinne",
     "hval",
     "spekkhogger",
-    "narhval",
     "delfin",
     "blekksprut",
     "manet",
@@ -329,11 +329,11 @@
     "kongle",
     "eikenøtt",
     "fluesopp",
-    "lønneblad",
     "trehytte",
     "stubbe",
     "tømmerstokk",
-    "maurtue"
+    "maurtue",
+    "vedstabel"
   ],
   "Bondegård": [
     "ku",
@@ -526,7 +526,7 @@
     "gresskar",
     "erter",
     "aubergine",
-    "asparges"
+    "potet"
   ],
   "Matlaging": [
     "ostehøvel",
@@ -787,11 +787,11 @@
     "partyhatt",
     "karnevalsmaske",
     "fyrverkeri",
-    "stjernekaster",
     "konfetti",
     "flagg",
     "flaggrekke",
-    "brudepar"
+    "brudepar",
+    "hoppeslott"
   ],
   "I lomma": [
     "nøkkel",

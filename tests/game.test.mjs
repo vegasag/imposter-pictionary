@@ -52,6 +52,7 @@ test('keep the reviewed prompts and exclude their easily confused alternatives',
   const excluded = [
     'siv', 'grind', 'klovnefisk', 'skipsratt', 'knipetang', 'bavian', 'trestamme', 'trestabbe', 'fjøs',
     'lundefugl', 'papirdrage', 'kolibri', 'falk', 'humle', 'firfisle', 'prestekrage', 'krokus', 'kattekurv',
+    'asparges', 'lønneblad', 'stjernekaster', 'narhval',
   ]
   const rejected = {
     'needs color': ['rødløk', 'rødbete', 'sennep', 'nordlys', 'høstblad', 'brunbjørn', 'appelsin'],
