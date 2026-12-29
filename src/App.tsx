@@ -33,7 +33,11 @@ const instructions = [
   [
     ContactRound,
     'Se kortet ditt',
-    'Send mobilen rundt. Hver spiller trykker selv og har fem sekunder. Alle får samme ord, bortsett fra én imposter som bare får et hint.',
+    <>
+      Send mobilen rundt. Trykk på ditt eget kort. Det vises i fem sekunder.
+      <br />
+      Alle unntatt én får samme ord. Er ordet <b>«Snømann»</b>, ser imposteren bare hintet <b>«Vinter»</b>.
+    </>,
   ],
   [
     PencilLine,
