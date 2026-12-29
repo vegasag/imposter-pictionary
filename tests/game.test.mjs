@@ -29,9 +29,9 @@ function storage(t, initial = '[]') {
   return data
 }
 
-test('1000 unique Norwegian prompts, without answers in their hints', () => {
-  assert.equal(deck.length, 1000)
-  assert.equal(new Set(deck.map(({ word }) => word.toLowerCase())).size, 1000)
+test('unique Norwegian prompts, without answers in their hints', () => {
+  assert.ok(deck.length >= 600)
+  assert.equal(new Set(deck.map(({ word }) => word.toLowerCase())).size, deck.length)
   const counts = new Map()
   for (const { word, hint } of deck) {
     const category = hint.toLowerCase()
@@ -41,7 +41,7 @@ test('1000 unique Norwegian prompts, without answers in their hints', () => {
     counts.set(hint, (counts.get(hint) ?? 0) + 1)
   }
   assert.ok(Math.min(...counts.values()) >= 6)
-  const examples = { snømann: 'Vinter', neshorn: 'Afrika', barnevogn: 'Baby', motorsag: 'Verktøy' }
+  const examples = { snømann: 'Vinter', neshorn: 'Afrika', barnevogn: 'Baby', motorsag: 'Verksted' }
   for (const [word, hint] of Object.entries(examples)) {
     assert.equal(deck.find((card) => card.word === word)?.hint, hint)
   }
@@ -53,8 +53,10 @@ test('keep the reviewed prompts and exclude their easily confused alternatives',
     'siv', 'grind', 'klovnefisk', 'skipsratt', 'knipetang', 'bavian', 'trestamme', 'trestabbe', 'fjøs',
     'lundefugl', 'papirdrage', 'kolibri', 'falk', 'humle', 'firfisle', 'prestekrage', 'krokus', 'kattekurv',
     'asparges', 'lønneblad', 'stjernekaster', 'narhval',
+    'potet',
   ]
   const rejected = {
+    'too simple to share between several players': ['hus', 'sol', 'eple', 'terning', 'lyspære', 'gave', 'sokk'],
     'needs color': ['rødløk', 'rødbete', 'sennep', 'nordlys', 'høstblad', 'brunbjørn', 'appelsin'],
     'more than one meaning': ['tre', 'slange', 'fløyte', 'stjerneskudd', 'solhatt', 'bonde', 'appelsinbåt'],
     'only part of a subject': ['flyvinge', 'krabbeklo', 'hvalhale', 'kuhorn', 'grisetryne', 'låvedør', 'trekrone'],
@@ -69,11 +71,11 @@ test('keep the reviewed prompts and exclude their easily confused alternatives',
   }
 })
 
-test('no repeats across 1000 rounds, then a fresh deck', (t) => {
+test('no repeats until the whole deck is used, then a fresh deck', (t) => {
   const data = storage(t)
-  const drawn = Array.from({ length: 1000 }, () => startRound(5).word)
-  assert.equal(new Set(drawn).size, 1000)
-  assert.equal(JSON.parse(data.get(historyKey)).length, 1000)
+  const drawn = Array.from({ length: deck.length }, () => startRound(5).word)
+  assert.equal(new Set(drawn).size, deck.length)
+  assert.equal(JSON.parse(data.get(historyKey)).length, deck.length)
   assert.notEqual(startRound(5).word, drawn.at(-1))
   assert.equal(JSON.parse(data.get(historyKey)).length, 1)
 })

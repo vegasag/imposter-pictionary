@@ -174,7 +174,7 @@ function Paper({ children, className = '' }: { children: ReactNode; className?: 
 function Word({ value }: { value: string }) {
   return (
     <strong className="word" style={{ fontSize: Math.min(15, 139 / value.length) + 'cqi' }}>
-      {value === 'tv' ? 'TV' : value}
+      {value}
     </strong>
   )
 }

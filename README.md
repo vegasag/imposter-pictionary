@@ -40,7 +40,7 @@ npm start
 ```
 
 - React, TypeScript og Vite brukes i klienten. Hono serverer filene og svarer på `/health`.
-- [Ordlisten](src/words.json) inneholder 1 000 motiver gruppert etter 73 hint. Testene sjekker blant annet duplikater, overlapp mellom ord og hint, rollefordeling og at hele ordlisten brukes før den starter på nytt.
+- [Ordlisten](src/words.json) inneholder 624 motiver gruppert etter 57 hint. Testene sjekker blant annet duplikater, overlapp mellom ord og hint, rollefordeling og at hele ordlisten brukes før den starter på nytt.
 - [Spillreglene i koden](src/game.ts) styrer kortrekkefølgen og tidsgrensen.
 - Ingen database eller eksterne ressurser trengs for å spille.
 
@@ -51,6 +51,7 @@ Den som tegner, ser bare ordet, aldri hintet. Gruppa har én blyant og få strek
 - kunne forstås av en åtteåring uten hintet
 - bety bare én ting og gi alle det samme bildet i hodet
 - kunne tegnes uten farger, og være en hel ting framfor en del av noe
+- ha nok detaljer til at flere spillere kan tegne hver sin del
 - skille seg tydelig fra de andre ordene, så siste gjett ikke ender i diskusjon
 
 Hintet skal gi imposteren noe å tegne uten å røpe ordet.
