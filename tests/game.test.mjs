@@ -35,6 +35,16 @@ test('1000 unique Norwegian prompts, without answers in their hints', () => {
   }
 })
 
+test('keep the reviewed prompts and exclude their easily confused alternatives', () => {
+  const words = new Set(deck.map(({ word }) => word))
+  for (const removed of ['siv', 'grind', 'klovnefisk', 'skipsratt', 'knipetang', 'bavian', 'trestamme', 'trestabbe']) {
+    assert.ok(!words.has(removed), removed)
+  }
+  for (const kept of ['ape', 'stubbe', 'kongekrone', 'husmus', 'eventyrdrage', 'pil og bue']) {
+    assert.ok(words.has(kept), kept)
+  }
+})
+
 test('no repeats across 1000 rounds, then a fresh deck', (t) => {
   const data = storage(t)
   const drawn = Array.from({ length: 1000 }, () => startRound(5).word)

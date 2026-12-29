@@ -38,7 +38,7 @@ npm start
 ```
 
 - React, TypeScript og Vite brukes i klienten. Hono serverer filene og svarer på `/health`.
-- [Ordlisten](src/words.json) inneholder 1 000 motiver gruppert etter 75 hint. Testene sjekker blant annet duplikater, overlapp mellom ord og hint, rollefordeling og at hele ordlisten brukes før den starter på nytt.
+- [Ordlisten](src/words.json) inneholder 1 000 motiver gruppert etter 76 hint. Testene sjekker blant annet duplikater, overlapp mellom ord og hint, rollefordeling og at hele ordlisten brukes før den starter på nytt.
 - [Spillreglene i koden](src/game.ts) styrer kortrekkefølgen og tidsgrensen.
 - Ingen database eller eksterne ressurser trengs for å spille.
 
