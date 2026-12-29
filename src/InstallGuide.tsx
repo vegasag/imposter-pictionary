@@ -69,8 +69,11 @@ export function InstallGuide() {
   return (
     <main className="install">
       <img src="/icon-180.png" alt="" />
-      <h1>Få spillet som app</h1>
-      <p>Start spillet fra et eget ikon, uten adressefelt og nettleserfaner.</p>
+      <h1>Gjør spillet om til en app</h1>
+      <p>
+        Da kan dere spille <b>offline</b>, for eksempel på hytta eller på flyet. Spillet får også sitt eget
+        ikon.
+      </p>
       <div className="devices" role="group" aria-label="Velg enhet">
         {devices.map((item) => (
           <button key={item} aria-pressed={device === item} onClick={() => setDevice(item)}>
@@ -84,7 +87,8 @@ export function InstallGuide() {
         ))}
       </ol>
       <p className="tip">
-        Åpne spillet fra ikonet én gang mens du er på nett. Da kan du spille uten dekning senere.
+        <b>Før dere spiller offline:</b> Åpne spillet fra ikonet én gang mens du er på nett. Da lagres det på
+        enheten.
       </p>
     </main>
   )

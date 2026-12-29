@@ -88,7 +88,7 @@ function Home({ play, rules, install }: { play: () => void; rules: () => void; i
         </button>
         <button className="install-link" onClick={install}>
           <Download />
-          Få spillet som app
+          Hvordan gjøre spillet om til en app
         </button>
       </div>
     </main>

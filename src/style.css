@@ -326,6 +326,7 @@ dialog h2 { margin-bottom: 6px }
   min-height: 44px;
   color: #e5d8ff;
   gap: 9px;
+  text-wrap: balance;
 }
 .install-link svg { width: 21px; height: 21px }
 .install { width: min(100%, 410px) }

@@ -16,7 +16,7 @@ Alle kjenner motivet, unntatt én. Klarer dere å finne imposteren uten å røpe
 
 ## På mobilen
 
-Åpne spillet på nett første gang. Når nettleseren har lagret spillet, kan dere spille uten dekning. Trykk **Få spillet som app** i hovedmenyen for å se hvordan du legger spillet på hjemskjermen eller installerer det på datamaskinen.
+Åpne spillet på nett første gang. Når nettleseren har lagret spillet, kan dere spille uten dekning. Trykk **Hvordan gjøre spillet om til en app** i hovedmenyen for å se hvordan du legger spillet på hjemskjermen eller installerer det på datamaskinen.
 
 Kortet skjules når du bytter app. Så noen feil kort, trykk på pauseknappen og velg **Del ut nytt ord**.
 
