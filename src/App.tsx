@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import {
   ArrowLeft,
   BookOpen,
@@ -8,6 +8,7 @@ import {
   HelpCircle,
   House,
   Minus,
+  Pause,
   Play,
   Plus,
   RotateCcw,
@@ -21,20 +22,31 @@ import {
   Download,
 } from 'lucide-react'
 import { InstallGuide } from './InstallGuide'
-import { advance, firstPlayer, maxPlayers, minPlayers, secret, startRound } from './game'
+import {
+  advance,
+  firstStage,
+  loadGame,
+  loadPlayers,
+  maxPlayers,
+  minPlayers,
+  saveGame,
+  savePlayers,
+  secret,
+  startRound,
+} from './game'
 import type { Round, Stage } from './game'
 
 const instructions = [
   [
     Users,
     'Gjør dere klare',
-    'Finn frem ett ark og en blyant. Velg antall spillere. Husk spillernummeret ditt når mobilen går rundt.',
+    'Finn frem ett ark og en blyant. Dere får nummer i den rekkefølgen mobilen går rundt. Husk ditt!',
   ],
   [
     ContactRound,
     'Se kortet ditt',
     <>
-      Send mobilen rundt. Trykk på ditt eget kort. Det vises i fem sekunder.
+      Trykk på kortet når ingen andre ser. Det vises i fem sekunder.
       <br />
       Alle unntatt én får samme ord. Er ordet <b>«Snømann»</b>, ser imposteren bare hintet <b>«Vinter»</b>.
     </>,
@@ -42,7 +54,7 @@ const instructions = [
   [
     PencilLine,
     'Tegn to runder',
-    'Spiller 1 begynner. Tegn én strek hver etter tur på samme ark. Prøv å vise at du kjenner ordet uten å røpe det.',
+    'Spillet velger hvem som begynner. Tegn én strek hver etter tur på samme ark. Vis at du kan ordet, men ikke røp det.',
   ],
   [
     Hand,
@@ -52,7 +64,7 @@ const instructions = [
   [
     Target,
     'Siste gjett',
-    'Pekte dere feil, vinner imposteren. Pekte dere riktig, får imposteren ett forsøk på å gjette ordet. Vis løsningen. Riktig gjett gir imposteren seieren, ellers vinner resten!',
+    'Pekte dere feil, vinner imposteren. Pekte dere riktig, får imposteren gjette ordet én gang. Er gjettet riktig, vinner imposteren likevel. Ellers vinner resten!',
   ],
 ] as const
 
@@ -227,7 +239,7 @@ function Game({
 }: {
   round: Round
   stage: Stage
-  next: (from: Stage, expired?: boolean) => void
+  next: (from: Stage, hide?: boolean) => void
   replay: () => void
   home: () => void
 }) {
@@ -283,9 +295,9 @@ function Game({
           </div>
           <h1>Tid for å tegne!</h1>
           <p>
-            Spiller 1 begynner. Tegn én strek hver etter tur på samme ark i <b>to runder</b>.
+            <b>Spiller {round.starter} begynner.</b> Tegn én strek hver etter tur på samme ark i to runder.
           </p>
-          <p>Pek så samtidig på den dere tror er imposter.</p>
+          <p>Tell til tre og pek samtidig på den dere tror er imposter.</p>
         </div>
         <button className="primary" onClick={() => next(stage)}>
           <ScanFace />
@@ -294,6 +306,9 @@ function Game({
       </main>
     )
   const solved = stage.screen === 'solution'
+  const whenReady = (action: () => void) => () => {
+    if (Date.now() >= stage.until) action()
+  }
   return (
     <main className="result">
       <h1>{solved ? 'Løsningen' : 'Imposteren'}</h1>
@@ -314,18 +329,18 @@ function Game({
       </div>
       {solved ? (
         <div className="actions">
-          <button className="primary" onClick={replay}>
+          <button className="primary" onClick={whenReady(replay)}>
             <RotateCcw />
             Spill på nytt
           </button>
-          <button className="secondary" onClick={home}>
+          <button className="secondary" onClick={whenReady(home)}>
             <House />
             Hjem
           </button>
         </div>
       ) : (
         <>
-          <p>Pekte dere riktig? La imposteren gjette ordet før dere ser løsningen.</p>
+          <p>Pekte dere feil, vant imposteren. Pekte dere riktig, får imposteren gjette ordet først.</p>
           <button className="primary" onClick={() => next(stage)}>
             <Eye />
             Avslør løsning
@@ -336,50 +351,90 @@ function Game({
   )
 }
 
-function ExitDialog({ onQuit }: { onQuit: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
+function PauseDialog({
+  ref,
+  redeal,
+  quit,
+}: {
+  ref: Ref<HTMLDialogElement>
+  redeal: () => void
+  quit: () => void
+}) {
   return (
-    <>
-      <button className="nav" aria-label="Hjem" onClick={() => dialog.current?.showModal()}>
-        <House />
-      </button>
-      <dialog ref={dialog} aria-labelledby="exit">
-        <form method="dialog">
-          <h2 id="exit">Vil du avslutte spillet?</h2>
-          <button className="primary">Fortsett spillet</button>
-          <button className="secondary" onClick={onQuit}>
-            Avslutt spillet
-          </button>
-        </form>
-      </dialog>
-    </>
+    <dialog ref={ref} aria-labelledby="pause">
+      <form method="dialog">
+        <h2 id="pause">Pause</h2>
+        <button className="primary">Fortsett</button>
+        <button className="secondary" onClick={redeal}>
+          Del ut nytt ord
+        </button>
+        <button className="secondary" onClick={quit}>
+          Avslutt spillet
+        </button>
+      </form>
+    </dialog>
   )
 }
 
 export function App() {
+  const [saved] = useState(() => loadGame(Date.now()))
   const [page, setPage] = useState<'home' | 'setup' | 'rules' | 'install'>('home')
-  const [count, setCount] = useState(5)
-  const [round, setRound] = useState<Round | null>(null)
-  const [stage, setStage] = useState<Stage>(firstPlayer)
+  const [count, setCount] = useState(loadPlayers)
+  const [round, setRound] = useState<Round | null>(saved?.round ?? null)
+  const [stage, setStage] = useState<Stage>(saved?.stage ?? firstStage(0))
+  const dialog = useRef<HTMLDialogElement>(null)
+  const playing = round !== null && stage.screen !== 'solution'
+  const away = round !== null || page !== 'home'
+
   const start = () => {
-    setStage(firstPlayer)
+    savePlayers(count)
+    setStage(firstStage(Date.now()))
     setRound(startRound(count))
   }
   const home = () => {
     setRound(null)
     setPage('home')
   }
-  function next(from: Stage, expired = false) {
-    if (!round) return
-    const time = expired && from.screen === 'show' ? from.until : Date.now()
-    setStage((current) => (current === from ? advance(current, round.players, time) : current))
+  const leave = () => {
+    home()
+    if (history.state === 'away') history.back()
   }
+  const pause = () => {
+    if (!dialog.current?.open) dialog.current?.showModal()
+  }
+  function next(from: Stage, hide = false) {
+    if (!round) return
+    const now = Date.now()
+    setStage((current) => (current === from ? advance(current, round.players, now, hide) : current))
+  }
+
+  useEffect(() => saveGame(round, stage), [round, stage])
+  // Give the phone's back gesture something to go back to, so it never closes a round.
+  useEffect(() => {
+    if (away && history.state !== 'away') history.pushState('away', '')
+  }, [away])
+  useEffect(() => {
+    const back = () => {
+      if (!playing) return home()
+      history.pushState('away', '')
+      pause()
+    }
+    window.addEventListener('popstate', back)
+    return () => window.removeEventListener('popstate', back)
+  }, [playing])
 
   if (round)
     return (
       <>
-        {stage.screen !== 'solution' && <ExitDialog onQuit={home} />}
-        <Game round={round} stage={stage} next={next} replay={start} home={home} />
+        {playing && (
+          <>
+            <button className="nav" aria-label="Pause" onClick={pause}>
+              <Pause />
+            </button>
+            <PauseDialog ref={dialog} redeal={start} quit={leave} />
+          </>
+        )}
+        <Game round={round} stage={stage} next={next} replay={start} home={leave} />
       </>
     )
   if (page === 'home')
@@ -392,7 +447,7 @@ export function App() {
     )
   return (
     <>
-      <button className="nav" aria-label="Tilbake" onClick={home}>
+      <button className="nav" aria-label="Tilbake" onClick={leave}>
         <ArrowLeft />
       </button>
       {page === 'install' ? (
